@@ -9,29 +9,12 @@ import { TodoCheckItem } from "@/features/todo/components/TodoCheckItem";
 import { TodoDetailItem, TodoListItem } from "@/features/todo/types/todo";
 import { useState } from "react";
 import { TodoCheckDetail } from "@/features/todo/components/TodoCheckDetail";
-
-const initialDummyTodos: TodoListItem[] = [
-  { id: 1, name: "비타민 챙겨 먹기", isCompleted: false },
-  { id: 2, name: "맥주 마시기", isCompleted: true },
-  { id: 3, name: "운동하기", isCompleted: false },
-];
-
-const initialDummyDetailTodos: TodoDetailItem[] = [
-  {
-    id: 1,
-    name: "운동하기",
-    isCompleted: false,
-    memo: "러닝, 필라테스",
-    imageUrl: "",
-  },
-  {
-    id: 2,
-    name: "비타민 챙겨 먹기",
-    isCompleted: true,
-    memo: "오메가3, 프로폴리스, 아연 챙겨먹기",
-    imageUrl: "",
-  },
-];
+import { StatusBadge } from "@/features/todo/components/StatusBadge";
+import { TodoInputForm } from "@/features/todo/components/TodoInputForm";
+import {
+  initialDummyDetailTodos,
+  initialDummyTodos,
+} from "@/features/todo/mocks/dummyTodos";
 
 export default function TestPage() {
   const [todos, setTodos] = useState(initialDummyTodos);
@@ -55,8 +38,6 @@ export default function TestPage() {
 
   return (
     <div>
-      <Gnb />
-
       <div className="p-10 space-y-10">
         {/* Icon  */}
         <section className="space-y-4">
@@ -135,6 +116,23 @@ export default function TestPage() {
                 onToggle={handleDetailToggle}
               />
             ))}
+          </div>
+        </section>
+
+        {/* TodoInputForm */}
+        <section className="space-y-4">
+          <h2 className="font-bold">TodoInputForm</h2>
+          <div className="max-w-[996px]">
+            <TodoInputForm onAdd={(name) => console.log("added:", name)} />
+          </div>
+        </section>
+
+        {/* StatusBadge */}
+        <section className="space-y-4">
+          <h2 className="font-bold">StatusBadge</h2>
+          <div className="flex gap-4 items-center">
+            <StatusBadge status="TODO" />
+            <StatusBadge status="DONE" />
           </div>
         </section>
       </div>
