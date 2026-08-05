@@ -14,7 +14,7 @@ export function Icon({
 }: IconProps) {
   return (
     <LucideIconComponent
-      className={cn("w-3 h-3", className)}
+      className={cn("w-6 h-6", className)}
       strokeWidth={strokeWidth}
     />
   );
