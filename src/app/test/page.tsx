@@ -1,12 +1,10 @@
 "use client";
 
-import { Gnb } from "@/components/layout/Gnb/Gnb";
 import { Button } from "@/components/common/Button/Button";
 import { Icon } from "@/components/common/Icon/Icon";
 import { Input } from "@/components/common/Input/Input";
 import { Plus, X, Check, Pencil } from "lucide-react";
 import { TodoCheckItem } from "@/features/todo/components/TodoCheckItem";
-import { TodoDetailItem, TodoListItem } from "@/features/todo/types/todo";
 import { useState } from "react";
 import { TodoCheckDetail } from "@/features/todo/components/TodoCheckDetail";
 import { StatusBadge } from "@/features/todo/components/StatusBadge";
@@ -15,10 +13,14 @@ import {
   initialDummyDetailTodos,
   initialDummyTodos,
 } from "@/features/todo/mocks/dummyTodos";
+import { Memo } from "@/features/todo/components/Memo";
 
 export default function TestPage() {
   const [todos, setTodos] = useState(initialDummyTodos);
   const [detailTodos, setDetailTodos] = useState(initialDummyDetailTodos);
+  const [memoValue, setMemoValue] = useState(
+    "오메가3, 프로폴리스, 아연 챙겨먹기",
+  );
 
   const handleToggle = (id: number) => {
     setTodos((prev) =>
@@ -134,6 +136,15 @@ export default function TestPage() {
             <StatusBadge status="TODO" />
             <StatusBadge status="DONE" />
           </div>
+        </section>
+
+        {/* Memo */}
+        <section className="space-y-4">
+          <h2 className="font-bold">Memo</h2>
+          <Memo
+            value={memoValue}
+            onChange={(e) => setMemoValue(e.target.value)}
+          />
         </section>
       </div>
     </div>
