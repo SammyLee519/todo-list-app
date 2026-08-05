@@ -17,6 +17,7 @@
 
   /* Violet - Raw palette */
   --color-violet-600: #7c3aed;
+  --color-violet-200: #ddd6fe;
   --color-violet-100: #ede9fe;
 
   /* Rose - Raw palette */
@@ -27,6 +28,8 @@
 
   /* Amber - Raw palette */
   --color-amber-800: #92400e;
+
+  --color-yellow-50: #fefce8;
 
   /* Semantic aliases */
   --color-background: var(--color-slate-50); /* 메인 배경 */

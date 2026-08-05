@@ -1,11 +1,58 @@
-// src/app/test/page.tsx
+"use client";
+
 import { Gnb } from "@/components/layout/Gnb/Gnb";
 import { Button } from "@/components/common/Button/Button";
 import { Icon } from "@/components/common/Icon/Icon";
 import { Input } from "@/components/common/Input/Input";
 import { Plus, X, Check, Pencil } from "lucide-react";
+import { TodoCheckItem } from "@/features/todo/components/TodoCheckItem";
+import { TodoDetailItem, TodoListItem } from "@/features/todo/types/todo";
+import { useState } from "react";
+import { TodoCheckDetail } from "@/features/todo/components/TodoCheckDetail";
+
+const initialDummyTodos: TodoListItem[] = [
+  { id: 1, name: "비타민 챙겨 먹기", isCompleted: false },
+  { id: 2, name: "맥주 마시기", isCompleted: true },
+  { id: 3, name: "운동하기", isCompleted: false },
+];
+
+const initialDummyDetailTodos: TodoDetailItem[] = [
+  {
+    id: 1,
+    name: "운동하기",
+    isCompleted: false,
+    memo: "러닝, 필라테스",
+    imageUrl: "",
+  },
+  {
+    id: 2,
+    name: "비타민 챙겨 먹기",
+    isCompleted: true,
+    memo: "오메가3, 프로폴리스, 아연 챙겨먹기",
+    imageUrl: "",
+  },
+];
 
 export default function TestPage() {
+  const [todos, setTodos] = useState(initialDummyTodos);
+  const [detailTodos, setDetailTodos] = useState(initialDummyDetailTodos);
+
+  const handleToggle = (id: number) => {
+    setTodos((prev) =>
+      prev.map((todo) =>
+        todo.id === id ? { ...todo, isCompleted: !todo.isCompleted } : todo,
+      ),
+    );
+  };
+
+  const handleDetailToggle = (id: number) => {
+    setDetailTodos((prev) =>
+      prev.map((todo) =>
+        todo.id === id ? { ...todo, isCompleted: !todo.isCompleted } : todo,
+      ),
+    );
+  };
+
   return (
     <div>
       <Gnb />
@@ -60,6 +107,35 @@ export default function TestPage() {
         <section className="space-y-4">
           <h2 className="font-bold">Input</h2>
           <Input placeholder="할 일을 입력해주세요" className="w-96" />
+        </section>
+
+        {/* TodoItem */}
+        <section className="space-y-4">
+          <h2 className="font-bold">TodoItem</h2>
+          <div className="max-w-[588px] space-y-2">
+            {todos.map((todo) => (
+              <TodoCheckItem
+                key={todo.id}
+                todo={todo}
+                onToggle={handleToggle}
+                onClick={(id) => console.log("click", id)}
+              />
+            ))}
+          </div>
+        </section>
+
+        {/* TodoCheckDetail */}
+        <section className="space-y-4">
+          <h2 className="font-bold">TodoCheckDetail</h2>
+          <div className="max-w-[996px] space-y-2">
+            {detailTodos.map((todo) => (
+              <TodoCheckDetail
+                key={todo.id}
+                todo={todo}
+                onToggle={handleDetailToggle}
+              />
+            ))}
+          </div>
         </section>
       </div>
     </div>
