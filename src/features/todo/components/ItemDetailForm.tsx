@@ -11,6 +11,7 @@ import { Button } from "@/components/common/Button/Button";
 import { Icon } from "@/components/common/Icon/Icon";
 import { Check, X } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { validateImage } from "../utils/validateImage";
 
 interface ItemDetailFormProps {
   itemId: string;
@@ -54,6 +55,22 @@ export function ItemDetailForm({ itemId }: ItemDetailFormProps) {
     setEditValue((prev) => (prev ? { ...prev, memo: e.target.value } : prev));
   };
 
+  const handleFileSelect = (file: File) => {
+    const error = validateImage(file);
+    if (error) {
+      alert(error); // TODO: Toast로 교체 예정
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      setEditValue((prev) =>
+        prev ? { ...prev, imageUrl: reader.result as string } : prev,
+      );
+    };
+    reader.readAsDataURL(file);
+  };
+
   return (
     <Container className="bg-white min-h-screen">
       <div className="max-w-[996px] mx-auto">
@@ -67,7 +84,7 @@ export function ItemDetailForm({ itemId }: ItemDetailFormProps) {
               className="w-full md:w-[384px] h-[311px] rounded-3xl object-cover"
             />
           ) : (
-            <NoImage />
+            <NoImage onFileSelect={handleFileSelect} />
           )}
           <Memo value={editValue.memo} onChange={handleMemoChange} />
         </div>
