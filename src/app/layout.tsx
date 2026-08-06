@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import "./globals.css";
 import { Gnb } from "@/components/layout/Gnb/Gnb";
-import { Container } from "@/components/layout/Container/Container";
+import { Providers } from "./providers";
 
 export const metadata: Metadata = {
   title: "do it",
@@ -13,8 +13,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className="h-full antialiased">
       <body className="min-h-full flex flex-col">
-        <Gnb />
-        <Container>{children}</Container>
+        <Providers>
+          <Gnb />
+          {children}
+        </Providers>
       </body>
     </html>
   );
