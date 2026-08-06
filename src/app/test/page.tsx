@@ -4,6 +4,7 @@ import { Button } from "@/components/common/Button/Button";
 import { Icon } from "@/components/common/Icon/Icon";
 import { Input } from "@/components/common/Input/Input";
 import { Plus, X, Check, Pencil } from "lucide-react";
+import type { TodoListItem } from "@/features/todo/types/todo";
 import { TodoCheckItem } from "@/features/todo/components/TodoCheckItem";
 import { useState } from "react";
 import { TodoCheckDetail } from "@/features/todo/components/TodoCheckDetail";
@@ -22,10 +23,10 @@ export default function TestPage() {
     "오메가3, 프로폴리스, 아연 챙겨먹기",
   );
 
-  const handleToggle = (id: number) => {
+  const handleToggle = (todo: TodoListItem) => {
     setTodos((prev) =>
-      prev.map((todo) =>
-        todo.id === id ? { ...todo, isCompleted: !todo.isCompleted } : todo,
+      prev.map((t) =>
+        t.id === todo.id ? { ...t, isCompleted: !t.isCompleted } : t,
       ),
     );
   };
