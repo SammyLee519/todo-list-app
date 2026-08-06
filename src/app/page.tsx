@@ -1,40 +1,62 @@
 "use client";
 
-import { useState } from "react";
 import { Container } from "@/components/layout/Container/Container";
 import { TodoInputForm } from "@/features/todo/components/TodoInputForm";
 import { StatusBadge } from "@/features/todo/components/StatusBadge";
 import { TodoCheckItem } from "@/features/todo/components/TodoCheckItem";
 import { EmptyState } from "@/features/todo/components/EmptyState";
-import { initialDummyTodos } from "@/features/todo/mocks/dummyTodos";
 import type { TodoListItem } from "@/features/todo/types/todo";
+import { useTodoList } from "@/features/todo/hooks/useTodoList";
+import { useCreateTodo } from "@/features/todo/hooks/useCreateTodo";
+import { useUpdateTodo } from "@/features/todo/hooks/useUpdatetodo";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
-  const [todos, setTodos] = useState<TodoListItem[]>(initialDummyTodos);
+  const { data: todos, isLoading, error } = useTodoList();
+  const createTodo = useCreateTodo();
+  const updateTodo = useUpdateTodo();
 
-  const todoList = todos.filter((t) => !t.isCompleted);
-  const doneList = todos.filter((t) => t.isCompleted);
+  const router = useRouter();
+
+  if (isLoading) {
+    return (
+      <Container>
+        {" "}
+        ``
+        <p>불러오는 중...</p>
+      </Container>
+    );
+  }
+
+  if (error) {
+    return (
+      <Container>
+        <p>목록을 불러오지 못했습니다.</p>
+      </Container>
+    );
+  }
+
+  const todoList = (todos ?? []).filter((t) => !t.isCompleted);
+  const doneList = (todos ?? []).filter((t) => t.isCompleted);
 
   const handleAddTodo = (name: string) => {
-    const newTodo: TodoListItem = {
-      id: Math.max(0, ...todos.map((t) => t.id)) + 1,
-      name,
-      isCompleted: false,
-    };
-    setTodos((prev) => [...prev, newTodo]);
+    createTodo.mutate({ name });
   };
 
-  const handleToggleTodo = (id: number) => {
-    setTodos((prev) =>
-      prev.map((t) =>
-        t.id === id ? { ...t, isCompleted: !t.isCompleted } : t,
-      ),
-    );
+  const handleToggleTodo = (todo: TodoListItem) => {
+    console.log("toggle", todo);
+
+    updateTodo.mutate({
+      itemId: todo.id,
+      data: {
+        isCompleted: !todo.isCompleted,
+      },
+    });
   };
 
   const handleClickTodo = (id: number) => {
-    console.log("go to detail", id);
-    // TODO: router.push(`/items/${id}`)
+    console.log("click", id);
+    router.push(`/items/${id}`);
   };
 
   return (

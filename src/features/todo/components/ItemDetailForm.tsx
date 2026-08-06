@@ -1,8 +1,8 @@
+/* eslint-disable react-hooks/set-state-in-effect */
 "use client";
 
 /* eslint-disable @next/next/no-html-link-for-pages */
-import { useState } from "react";
-import { initialDummyDetailTodos } from "../mocks/dummyTodos";
+import { useEffect, useState } from "react";
 import { Container } from "@/components/layout/Container/Container";
 import { TodoCheckDetail } from "./TodoCheckDetail";
 import { NoImage } from "./NoImage";
@@ -12,6 +12,10 @@ import { Icon } from "@/components/common/Icon/Icon";
 import { Check, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { validateImage } from "../utils/validateImage";
+import { useTodoDetail } from "../hooks/useTodoDetail";
+import { TodoDetailItem } from "../types/todo";
+import { useUpdateTodo, useUploadImage } from "../hooks/useUpdatetodo";
+import { useDeleteTodo } from "../hooks/useDeleteTodo";
 
 interface ItemDetailFormProps {
   itemId: string;
@@ -19,19 +23,58 @@ interface ItemDetailFormProps {
 
 export function ItemDetailForm({ itemId }: ItemDetailFormProps) {
   const numbericId = Number(itemId);
-  const foundTodo = initialDummyDetailTodos.find((t) => t.id === numbericId);
 
-  const [editValue, setEditValue] = useState(foundTodo);
+  const { data, isLoading, error } = useTodoDetail(numbericId);
+  const updateTodo = useUpdateTodo();
+  const deleteTodo = useDeleteTodo();
+  const uploadImage = useUploadImage();
+
+  const [editValue, setEditValue] = useState<TodoDetailItem | null>(null);
   const router = useRouter();
 
+  useEffect(() => {
+    if (!data) return;
+
+    setEditValue((prev) => prev ?? data);
+  }, [data]);
+
+  if (isLoading) {
+    return <Container>불러오는 중...</Container>;
+  }
+
+  if (error) {
+    return <Container>불러오지 못했습니다.</Container>;
+  }
+
   const handleSubmitEdit = () => {
-    // TODO: API 연동 예정
-    router.push("/");
+    if (!editValue) return;
+
+    updateTodo.mutate(
+      {
+        itemId: editValue.id,
+        data: {
+          name: editValue.name,
+          memo: editValue.memo ?? "",
+          imageUrl: editValue.imageUrl ?? "",
+          isCompleted: editValue.isCompleted,
+        },
+      },
+      {
+        onSuccess: () => {
+          router.push("/");
+        },
+      },
+    );
   };
 
   const handleDelete = () => {
-    // TODO : API 연동 예정
-    router.push("/");
+    if (!editValue) return;
+
+    deleteTodo.mutate(editValue.id, {
+      onSuccess: () => {
+        router.push("/");
+      },
+    });
   };
 
   if (!editValue) {
@@ -58,17 +101,18 @@ export function ItemDetailForm({ itemId }: ItemDetailFormProps) {
   const handleFileSelect = (file: File) => {
     const error = validateImage(file);
     if (error) {
-      alert(error); // TODO: Toast로 교체 예정
+      alert(error); //TODO: toast로 변경 예정
       return;
     }
 
-    const reader = new FileReader();
-    reader.onload = () => {
-      setEditValue((prev) =>
-        prev ? { ...prev, imageUrl: reader.result as string } : prev,
-      );
-    };
-    reader.readAsDataURL(file);
+    uploadImage.mutate(file, {
+      onSuccess: (data) => {
+        setEditValue((prev) => (prev ? { ...prev, imageUrl: data.url } : prev));
+      },
+      onError: () => {
+        alert("이미지 업로드에 실패했습니다.");
+      },
+    });
   };
 
   return (
@@ -86,7 +130,7 @@ export function ItemDetailForm({ itemId }: ItemDetailFormProps) {
           ) : (
             <NoImage onFileSelect={handleFileSelect} />
           )}
-          <Memo value={editValue.memo} onChange={handleMemoChange} />
+          <Memo value={editValue.memo ?? ""} onChange={handleMemoChange} />
         </div>
 
         <div className="flex justify-center md:justify-end gap-4 md:gap-6">

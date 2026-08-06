@@ -19,6 +19,7 @@ export function TodoInputForm({ onAdd }: TodoInputFormProps) {
 
   const handleAdd = () => {
     if (!trimmedValue) return;
+
     onAdd(trimmedValue);
     setInputValue("");
   };
@@ -28,7 +29,10 @@ export function TodoInputForm({ onAdd }: TodoInputFormProps) {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Enter") handleAdd();
+    if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+      e.preventDefault();
+      handleAdd();
+    }
   };
 
   return (

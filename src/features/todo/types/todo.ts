@@ -6,5 +6,6 @@ export interface TodoListItem {
 
 export interface TodoDetailItem extends TodoListItem {
   imageUrl: string;
-  memo: string;
+  memo: string | null;
+  tenantId: string;
 }

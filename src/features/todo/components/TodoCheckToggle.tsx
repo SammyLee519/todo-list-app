@@ -11,9 +11,14 @@ export function TodoCheckToggle({
   isCompleted,
   onClick,
 }: TodoCheckToggleProps) {
+  const handleToggleTodo = (e: React.MouseEvent<HTMLButtonElement>) => {
+    e.stopPropagation();
+    onClick();
+  };
+
   return (
     <button
-      onClick={onClick}
+      onClick={handleToggleTodo}
       className={cn(
         "w-8 h-8 rounded-full border-2 border-outline flex items-center justify-center shrink-0",
         isCompleted ? "bg-primary" : "bg-yellow-50",
