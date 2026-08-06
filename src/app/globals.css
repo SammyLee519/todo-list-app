@@ -1,0 +1,63 @@
+@import url("https://cdn.jsdelivr.net/gh/moonspam/NanumSquare@2.0/nanumsquare.css");
+@font-face {
+  font-family: "HsSantoki";
+  src: url("https://gcore.jsdelivr.net/gh/projectnoonnu/noonfonts_2201-2@1.0/HS-Regular.woff")
+    format("woff");
+  font-weight: normal;
+  font-display: swap;
+}
+
+@import "tailwindcss";
+
+@theme inline {
+  /* Font */
+  --font-nanum: "NanumSquare", sans-serif;
+  --font-santokki: "HsSantoki", sans-serif;
+
+  /* Slate - Raw palette */
+  --color-slate-900: #0f172a;
+  --color-slate-800: #1e293b;
+  --color-slate-500: #64748b;
+  --color-slate-400: #94a3b8;
+  --color-slate-300: #cbd5e1;
+  --color-slate-200: #e2e8f0;
+  --color-slate-100: #f1f5f9;
+  --color-slate-50: #f9fafb;
+
+  --color-img-background: #f8fafc;
+
+  /* Violet - Raw palette */
+  --color-violet-600: #7c3aed;
+  --color-violet-200: #ddd6fe;
+  --color-violet-100: #ede9fe;
+
+  /* Rose - Raw palette */
+  --color-rose-500: #f43f5e;
+
+  /* Lime - Raw palette */
+  --color-lime-300: #bef264;
+
+  --color-green-700: #15803d;
+
+  /* Amber - Raw palette */
+  --color-amber-300: #fcd34d;
+  --color-amber-800: #92400e;
+
+  --color-yellow-50: #fefce8;
+
+  /* Semantic aliases */
+  --color-background: var(--color-slate-50); /* 메인 배경 */
+  --color-foreground: var(--color-slate-800); /* 메인 텍스트 */
+  --color-outline: var(--color-slate-900); /* 그림자, 아웃라인 */
+
+  --color-primary: var(--color-violet-600);
+  --color-primary-light: var(--color-violet-100);
+  --color-danger: var(--color-rose-500);
+  --color-success: var(--color-lime-300);
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-nanum);
+}
